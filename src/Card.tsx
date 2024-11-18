@@ -1,8 +1,10 @@
 /* eslint-disable react/prop-types */
 import { Food_item } from "./All_card";
 import { Modify_card } from "./App";
+import Decrement from './assets/icon-decrement-quantity.svg?react';
+import Increment from './assets/icon-increment-quantity.svg?react';
 
-export default function Card({ food_info, addToCart, removeFromCart, count }: {food_info: Food_item, addToCart: Modify_card, removeFromCart: Modify_card, count: number}) {
+export default function Card({ food_info, addToCart, removeFromCart, count }: { food_info: Food_item, addToCart: Modify_card, removeFromCart: Modify_card, count: number }) {
     function minusNumber() {
         removeFromCart(food_info.id);
     }
@@ -16,9 +18,13 @@ export default function Card({ food_info, addToCart, removeFromCart, count }: {f
             {/* сделать клик по картинке */}
             {
                 count ? <div className="add active">
-                    <img className="change_number" src="./assets/images/icon-decrement-quantity.svg" onClick={minusNumber} alt="Minus" />
+                    <button className="change_number" onClick={minusNumber}>
+                        <Decrement />
+                    </button>
                     {count}
-                    <img className="change_number" src="./assets/images/icon-increment-quantity.svg" onClick={plusNumber} alt="Plus" />
+                    <button className="change_number" onClick={plusNumber}>
+                        <Increment />
+                    </button>
                 </div> : <button className="add" onClick={plusNumber}>
                     <img src="./assets/images/icon-add-to-cart.svg" alt="basket" />
                     <span>Add to Cart</span>
@@ -30,7 +36,7 @@ export default function Card({ food_info, addToCart, removeFromCart, count }: {f
             <span>{new Intl.NumberFormat("en-US", {
                 style: "currency",
                 currency: "USD",
-                }).format(food_info.price)}
+            }).format(food_info.price)}
             </span>
         </section>
     )
