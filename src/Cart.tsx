@@ -1,5 +1,7 @@
 /* eslint-disable react/prop-types */
-export default function Cart({count_of_items}) {
+import { Cart_item } from "./App";
+
+export default function Cart({count_of_items}: {count_of_items: Cart_item[]}) {
 
     const all_count = count_of_items.length;
 
@@ -7,7 +9,11 @@ export default function Cart({count_of_items}) {
             <img src="./assets/images/illustration-empty-cart.svg" alt="Empty cart" />
             <p>Your added items will appear here</p>
         </div>
+if (count_of_items) {
+    cart_inner = <div className="full_cart">
 
+    </div>
+}
     
     return (
         <section className="cart">

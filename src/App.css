@@ -15,6 +15,7 @@ body {
 :root {
   font-size: 0.8rem; 
   --clr-orange: rgb(192, 74, 27);
+  --clr-brown: rgb(82, 43, 25);
 }
 
 @media (min-width: 30em) {
@@ -49,7 +50,7 @@ body {
 .main {
   background-color:linen;
   font-family: RedHatText;
-  color: rgb(82, 43, 25);
+  color: var(--clr-brown);
   padding-inline: clamp(2rem, 5%, 5rem);
   padding-block: clamp(2rem, 3%, 6rem);
 }
@@ -108,7 +109,7 @@ body {
   }
 }
 
-.card>div img {
+.food_image>img {
   max-width: 100%;
   border-radius: 16px;
   aspect-ratio: 3 / 2;
@@ -116,18 +117,17 @@ body {
 } 
 
 .border_img {
-  border: 2px solid var(--clr-orange);
+  outline: 2px solid var(--clr-orange);
 }
 
 /* ----add-button------ */
 .add {
-  border: 1px solid rgba(58, 30, 17, 0.493);
+  border: 2px solid rgba(58, 30, 17, 0.493);
   background-color: white;
   font-weight: 600;
   font-size: 1em;
-  color: inherit;
   border-radius: 3em;
-  padding-block: .8em;
+  padding-block: .6em;
   padding-inline: 5%;
   margin-top: -2em;
   width: 50%;
@@ -137,6 +137,10 @@ body {
   align-items: center;
   gap: .5em;
   cursor: pointer;
+
+  span {
+    color: var(--clr-brown);
+  }
 }
 
 @media (min-width: 30em) {
@@ -144,8 +148,16 @@ body {
     width: 80%;
     font-size: .9em;
   }
-  .card>div img {
+  .food_image>img {
     aspect-ratio: 1;
+  }
+}
+
+.add:hover {
+  border-color: var(--clr-orange);
+
+  span {
+    color: var(--clr-orange);
   }
 }
 
@@ -169,13 +181,14 @@ body {
 .cart {
   background-color: white;
   border-radius: 16px;
-  padding: 1em;
+  padding: 1em 1.5em;
   flex-grow: 1;
   align-self: start;
 
   h1 {
     color: var(--clr-orange);
     font-weight: 900;
+    margin-bottom: 1em;
   }
 }
 

@@ -12,7 +12,8 @@ export default function Card({ food_info, addToCart, removeFromCart, count }: {f
 
     return (
         <section className="card">
-            <div><img className={count ? "border_img" : ""} src={food_info.img} alt="" /></div>
+            <div className="food_image"><img className={count ? "border_img" : ""} src={food_info.img} alt="" /></div>
+            {/* сделать клик по картинке */}
             {
                 count ? <div className="add active">
                     <img className="change_number" src="./assets/images/icon-decrement-quantity.svg" onClick={minusNumber} alt="Minus" />
@@ -26,7 +27,11 @@ export default function Card({ food_info, addToCart, removeFromCart, count }: {f
 
             <p>{food_info.name}</p>
             <h4>{food_info.full_name}</h4>
-            <span>${food_info.price}</span>
+            <span>{new Intl.NumberFormat("en-US", {
+                style: "currency",
+                currency: "USD",
+                }).format(food_info.price)}
+            </span>
         </section>
     )
 }
