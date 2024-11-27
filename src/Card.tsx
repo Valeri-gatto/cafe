@@ -4,12 +4,12 @@ import { Modify_card } from "./App";
 import Decrement from './assets/icon-decrement-quantity.svg?react';
 import Increment from './assets/icon-increment-quantity.svg?react';
 
-export default function Card({ food_info, addToCart, removeFromCart, count }: { food_info: Food_item, addToCart: Modify_card, removeFromCart: Modify_card, count: number }) {
+export default function Card({ food_info, cartAction, count }: { food_info: Food_item, cartAction: Modify_card, count: number }) {
     function minusNumber() {
-        removeFromCart(food_info.id);
+        cartAction({ type: 'dec', id: food_info.id });
     }
     function plusNumber() {
-        addToCart(food_info.id);
+        cartAction({ type: 'inc', id: food_info.id });
     }
 
     return (

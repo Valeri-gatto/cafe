@@ -79,7 +79,7 @@ export const food_info: Food_item[] = [
     },
 ]
 
-export default function All_card({ addToCart, removeFromCart, cart }: { addToCart: Modify_card, removeFromCart: Modify_card, cart: Cart_item[] }) {
+export default function All_card({ cartAction, cart }: { cartAction: Modify_card, cart: Cart_item[] }) {
     const countById = useMemo(() => {
         let result: { [key: number]: number } = {};
         cart.forEach(({ id, count }) => {
@@ -93,7 +93,7 @@ export default function All_card({ addToCart, removeFromCart, cart }: { addToCar
         <section>
             <h1 className="header-grid">Desserts</h1>
             <div className="grid-card">
-                {food_info.map((food) => <CardComponent key={food.id} food_info={food} addToCart={addToCart} removeFromCart={removeFromCart} count={countById[food.id] || 0} />)}
+                {food_info.map((food) => <CardComponent key={food.id} food_info={food} cartAction={cartAction} count={countById[food.id] || 0} />)}
             </div>
         </section>
     )

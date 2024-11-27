@@ -1,8 +1,8 @@
 import { food_info } from "./All_card";
-import { Cart_item } from "./App";
+import { Cart_item, Modify_card } from "./App";
 
 
-export default function Order({ setActive, count_of_items }: { setActive: React.Dispatch<React.SetStateAction<boolean>>, count_of_items: Cart_item[] }) {
+export default function Order({ setActive, count_of_items, cartAction }: { setActive: React.Dispatch<React.SetStateAction<boolean>>, count_of_items: Cart_item[], cartAction: Modify_card }) {
     let total_count = 0;
 
     function order_item(info: Cart_item) {
@@ -48,7 +48,10 @@ export default function Order({ setActive, count_of_items }: { setActive: React.
                         currency: "USD",
                     }).format(total_count)}</span></p>
                 </article>
-                <button className="confirm_button" onClick={ }>Start New Order</button>
+                <button className="confirm_button" onClick={() => {
+                    cartAction({ type: 'clear' });
+                    setActive(false);
+                }}>Start New Order</button>
             </div>
         </section>
     )

@@ -5,7 +5,7 @@ import { Cart_item, Modify_card } from "./App";
 import Remover from './assets/icon-remove-item.svg?react';
 import Order from "./Order";
 
-export default function Cart({ count_of_items, removeItems }: { count_of_items: Cart_item[], removeItems: Modify_card }) {
+export default function Cart({ count_of_items, cartAction }: { count_of_items: Cart_item[], cartAction: Modify_card }) {
     const [modalActive, setModalActive] = useState(false);
 
     let total_count = 0;
@@ -40,14 +40,11 @@ export default function Cart({ count_of_items, removeItems }: { count_of_items: 
                     </span>
                 </div>
             </div>
-            <button className="change_number remover" onClick={() => removeItems(info.id)}>
-                {/* прописать логику для крестика */}
+            <button className="change_number remover" onClick={() => cartAction({ type: "remove", id: info.id })}>
                 <Remover />
             </button>
         </div>)
     }
-
-    // TODO: сделать, чтобы корзина не сбрасывалась каждый раз
 
     return (<>
         <section className="cart">
@@ -65,10 +62,8 @@ export default function Cart({ count_of_items, removeItems }: { count_of_items: 
                     <img src="./assets/images/illustration-empty-cart.svg" alt="Empty cart" />
                     <p>Your added items will appear here</p>
                 </div>}
-            {/* ломается, если слишком много предметов в корзине */}
-            {/* листает фон */}
         </section>
-        {modalActive && <Order setActive={setModalActive} count_of_items={count_of_items} />}
+        {modalActive && <Order setActive={setModalActive} count_of_items={count_of_items} cartAction={cartAction} />}
     </>
     )
 }
