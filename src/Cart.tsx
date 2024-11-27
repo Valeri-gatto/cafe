@@ -12,6 +12,11 @@ export default function Cart({ count_of_items, removeItems }: { count_of_items: 
     let items = 0;
     const item = count_of_items.reduce((ac, cur) => ac + cur.count, items,);
 
+    if (modalActive) {
+        document.body.style.overflow = 'hidden';
+    } else {
+        document.body.style.overflow = 'visible';
+    }
 
     function cart_item(info: Cart_item) {
         const full_info = food_info.find((el) => el.id === info.id);

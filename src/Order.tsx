@@ -48,7 +48,7 @@ export default function Order({ setActive, count_of_items }: { setActive: React.
                         currency: "USD",
                     }).format(total_count)}</span></p>
                 </article>
-                <button className="confirm_button">Start New Order</button>
+                <button className="confirm_button" onClick={ }>Start New Order</button>
             </div>
         </section>
     )

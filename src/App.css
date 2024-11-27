@@ -341,19 +341,25 @@ body.no-scroll {
   top: 0;
   left: 0;
   display: flex;
-  overflow-y: scroll;
+  /* overflow-y: scroll;
   scrollbar-width: 2px;
   scroll-behavior: smooth;
-  scrollbar-color: var(--clr-orange);
+  scrollbar-color: var(--clr-orange); */
 }
 
 .modal_content {
+  display: flex;
+  flex-direction: column;
   margin-top: 18%;
   padding: 2em;
   background-color: white;
   border-radius: 16px;
   width: 100vw;
   height: 90vh;
+}
+
+.modal_content>:first-child {
+  align-self: start;
 }
 
 @media (min-width: 30em) {
@@ -366,6 +372,7 @@ body.no-scroll {
     max-width: 70vw;
     margin-top: 0;
     width: auto;
+    max-height: 90vh;
     height: auto;
   }
 }
@@ -390,6 +397,7 @@ body.no-scroll {
   border-radius: 16px;
   padding-inline: 1.2em;
   font-size: 0.8rem;
+  overflow-y: scroll;
 
   >* {
     padding-block: 1.2em;
@@ -398,6 +406,20 @@ body.no-scroll {
   >*+* {
     border-top: 1px solid rgba(82, 43, 25, 0.116);
   }
+}
+
+::-webkit-scrollbar {
+  width: 5px;
+  background: var(--clr-bg);
+  border-radius: 50%;
+}
+
+::-webkit-scrollbar-thumb {
+  background: var(--clr-orange);
+}
+
+::-webkit-scrollbar-button {
+  display: none;
 }
 
 .total_list {
