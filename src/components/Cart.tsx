@@ -1,11 +1,12 @@
-/* eslint-disable react/prop-types */
 import { useState } from "react";
-import { food_info } from "./All_card";
-import { Cart_item, Modify_card } from "./App";
-import Remover from './assets/icon-remove-item.svg?react';
+import Remover from '../assets/icon-remove-item.svg?react';
+import EmptyCart from '../assets/illustration-empty-cart.svg?react';
 import Order from "./Order";
+import { Cart_item, CartProps } from "../types/types";
+import { food_info } from "../data/food_info";
+import { formatCur } from "../utils/currencyConversion";
 
-export default function Cart({ count_of_items, cartAction }: { count_of_items: Cart_item[], cartAction: Modify_card }) {
+export default function Cart({ count_of_items, cart_action }: CartProps) {
     const [modalActive, setModalActive] = useState(false);
 
     let total_count = 0;
@@ -29,18 +30,11 @@ export default function Cart({ count_of_items, cartAction }: { count_of_items: C
                 <p>{full_info.full_name}</p>
                 <div className="amount">
                     <span>{info.count}x</span>
-                    <span className="cost">@ {new Intl.NumberFormat("en-US", {
-                        style: "currency",
-                        currency: "USD",
-                    }).format(full_info.price)}</span>
-                    <span>{new Intl.NumberFormat("en-US", {
-                        style: "currency",
-                        currency: "USD",
-                    }).format(info.count * full_info.price)}
-                    </span>
+                    <span className="cost">@ {formatCur(full_info.price)}</span>
+                    <span>{formatCur(info.count * full_info.price)}</span>
                 </div>
             </div>
-            <button className="change_number remover" onClick={() => cartAction({ type: "remove", id: info.id })}>
+            <button className="change_number remover" onClick={() => cart_action({ type: "remove", id: info.id })}>
                 <Remover />
             </button>
         </div>)
@@ -52,18 +46,15 @@ export default function Cart({ count_of_items, cartAction }: { count_of_items: C
 
             {count_of_items.length ? <div className="full_cart">
                 {count_of_items.map((item) => cart_item(item))}
-                <p className="total">Order Total <span>{new Intl.NumberFormat("en-US", {
-                    style: "currency",
-                    currency: "USD",
-                }).format(total_count)}</span></p>
+                <p className="total">Order Total <span>{formatCur(total_count)}</span></p>
                 <button className="confirm_button" onClick={() => setModalActive(true)}>Confirm Order</button>
             </div> :
                 <div className="empty_cart">
-                    <img src="./assets/images/illustration-empty-cart.svg" alt="Empty cart" />
+                    <EmptyCart />
                     <p>Your added items will appear here</p>
                 </div>}
         </section>
-        {modalActive && <Order setActive={setModalActive} count_of_items={count_of_items} cartAction={cartAction} />}
+        {modalActive && <Order setActive={setModalActive} count_of_items={count_of_items} cart_action={cart_action} />}
     </>
     )
 }
